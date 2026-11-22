@@ -23,7 +23,7 @@ if [ -f ~/.bash_aliases ]; then
 fi
 
 [[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
-[[ -f "$HOME/.asdf/asdf.sh" ]] && . "$HOME/.asdf/asdf.sh"
+[[ -f "$HOME/.asdf/asdf" ]] && export PATH="$HOME/.asdf/:$HOME/.asdf/shims/:$PATH"
 [[ -f "$HOME/.asdf/completions/asdf.bash" ]] && . "$HOME/.asdf/completions/asdf.bash"
 command -v uv &>/dev/null && eval "$(uv generate-shell-completion bash)"
 
