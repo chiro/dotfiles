@@ -91,6 +91,7 @@ dailyConfig keymap = do
     additionalKeys
       portedConfig
         { startupHook = do
+            spawnOnce "/usr/lib/polkit-kde-authentication-agent-1"
             spawnOnce "waybar"
             spawnOnce "swaybg -i /usr/share/backgrounds/archlinux/wave.png -m fill"
             spawnOnce "fcitx5"
