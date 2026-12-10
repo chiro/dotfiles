@@ -104,7 +104,6 @@ dailyConfig keymap = do
         }
       [ (KeyBinding (Mod4 .|. Shift) (Keysym 0x6c), spawn "swaylock")
       , (KeyBinding Mod4 (Keysym 0x60), toggleScratchpad "term")
-      , (KeyBinding (Mod4 .|. Shift) (Keysym 0x71), spawn "loginctl terminate-session \"$XDG_SESSION_ID\" || pkill -x river")
       , (KeyBinding Mod4 (Keysym 0x70), spawn "wmenu-run || dmenu_run")
       , (KeyBinding (Mod4 .|. Shift) (Keysym 0x6a), windows swapDown)
       , (KeyBinding (Mod4 .|. Shift) (Keysym 0x6b), windows swapUp)
