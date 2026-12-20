@@ -9,7 +9,7 @@
   (counsel-mode 1))
 
 (use-package ivy
-  :after counsel ; Ensure counsel is loaded before ivy tries to use it implicitly or explicitly
+  :demand t
   :diminish ivy-mode
   :bind (("C-x b" . ivy-switch-buffer)
          ("C-c C-r" . ivy-resume))
