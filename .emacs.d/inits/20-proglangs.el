@@ -92,7 +92,7 @@
 (use-package yaml-mode)
 
 ;; Git
-(use-package magit)
+(use-package magit :defer t)
 
 ;; JSON
 (use-package json-mode :defer t)
