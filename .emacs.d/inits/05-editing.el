@@ -50,13 +50,14 @@
 
 ;; undo-tree
 (use-package undo-tree
-  :defer 1
+  :demand t
   :diminish undo-tree-mode
+  :custom
+  (undo-tree-auto-save-history t)
+  (undo-tree-history-directory-alist
+   `(("." . ,(expand-file-name "undo" chiro-emacs-cache-directory))))
   :config
-  (global-undo-tree-mode)
-  (setopt undo-tree-auto-save-history t)
-  (setopt undo-tree-history-directory-alist
-          `(("." . ,(expand-file-name "undo" chiro-emacs-cache-directory)))))
+  (global-undo-tree-mode 1))
 
 ;; pixel-scroll
 (use-package pixel-scroll
