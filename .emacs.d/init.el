@@ -10,12 +10,7 @@
 (add-to-list 'package-archives
              '("melpa" . "https://melpa.org/packages/") t)
 
-;; Install use-package if not there
-(unless (package-installed-p 'use-package)
-  (package-refresh-contents)
-  (package-install 'use-package))
-
-;; Always install the used packages
+(require 'use-package)
 (setq use-package-always-ensure t)
 
 ;; init-loader

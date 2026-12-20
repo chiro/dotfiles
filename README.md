@@ -12,6 +12,9 @@ programs referenced by the configuration are not installed automatically yet:
 XMonad and xmonad-contrib, Polybar, Alacritty, Nitrogen, fcitx5, xscreensaver,
 brightnessctl, and the Ricty Diminished font must already be available.
 
+The Emacs configuration requires Emacs 29 or later for built-in `use-package`
+and `setopt`.
+
 The Wayland session runs the [seki](https://github.com/chiro/seki) window
 manager on river 0.4.5 or later. If Nix with flakes is available and
 `~/.local/share/seki-delivery` is missing, the installer builds seki's
