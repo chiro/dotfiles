@@ -4,7 +4,6 @@
 ; C/C++
 ;==================================================
 (use-package google-c-style
-  :ensure t
   :defer 1
   :hook (c-mode-common . google-set-c-style)
   :hook (c-mode-common . google-make-newline-indent))
@@ -19,11 +18,9 @@
   (haskell-indentation-mode 1))
 
 (use-package haskell-mode
-  :ensure t
   :hook (haskell-mode . my/haskell-mode-hook))
 
-(use-package consult-hoogle
-  :ensure t)
+(use-package consult-hoogle)
 
 ;;==================================================
 ;; OCaml

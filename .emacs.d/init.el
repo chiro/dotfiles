@@ -15,12 +15,10 @@
 
 ;; init-loader
 (use-package init-loader
-  :ensure t
   :config (init-loader-load (concat user-emacs-directory "inits")))
 
 ;; theme
 (use-package zenburn-theme
-  :ensure t
   :config (load-theme 'zenburn t))
 
 ;; Put M-x customize stuff in a separate file

@@ -4,7 +4,6 @@
 ; Org mode
 ;==================================================
 (use-package org
-  :ensure t
   :mode (("\\.org$" . org-mode))
   :custom (org-startup-truncated nil)
   :custom (org-return-follows-link t)
