@@ -83,7 +83,7 @@
   :defer 1
   :hook (terraform-mode . terraform-format-on-save-mode))
 
-(use-package terraform-doc)
+(use-package terraform-doc :defer t)
 
 ;;==================================================
 ;; Misc
