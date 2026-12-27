@@ -49,7 +49,6 @@
       "Bash(git log*)",
       "Bash(git diff*)",
       "Bash(git status*)",
-      "Bash(git branch*)",
       "Bash(git show*)",
       "Bash(cargo *)",
       "Bash(cargo-*)",
