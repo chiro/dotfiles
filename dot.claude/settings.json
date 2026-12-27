@@ -46,7 +46,6 @@
   "agentPushNotifEnabled": true,
   "permissions": {
     "allow": [
-      "Bash(git status*)",
       "Bash(cargo *)",
       "Bash(cargo-*)",
       "Bash(rustup *)",
