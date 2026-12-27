@@ -57,6 +57,8 @@ The installation table in [README.md](README.md) maps sources to destinations.
 ## Validation and commits
 
 Run checks relevant to the change from the repository root.
+GitHub Actions runs those in `.github/workflows/check.yml` on pushes to `main`
+and pull requests. Codex rules and the desktop configuration need local checks.
 
 - Installer and shell scripts — `bash -n install.sh`, `shellcheck install.sh`
   and `sh -n river/init`. Use the script's own shell for syntax checks.

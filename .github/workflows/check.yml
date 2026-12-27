@@ -1,0 +1,69 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check shell scripts
+        run: |
+          bash -n install.sh
+          bash -n polybar.launch.sh
+          bash -n dot.bashrc
+          bash -n dot.bash_aliases
+          sh -n river/init
+          sh -n dot.xprofile
+          shellcheck install.sh polybar.launch.sh river/init
+          shellcheck -s bash dot.bash_aliases
+          shellcheck -s sh dot.xprofile
+          # These files are sourced from the installed system.
+          shellcheck -s bash -e SC1090,SC1091 dot.bashrc
+
+      - name: Test the installer
+        run: python3 -B -m unittest discover -s tests -p 'test_*.py' -v
+
+      - name: Test the Waybar helper
+        run: python3 -B -m unittest discover -s waybar -p 'test_*.py' -v
+
+      - name: Parse JSON and TOML
+        run: |
+          python3 -m json.tool dot.claude/settings.json >/dev/null
+          for file in alacritty.toml herdr.config.toml; do
+            python3 -c 'import sys, tomllib; tomllib.load(open(sys.argv[1], "rb"))' "$file"
+          done
+
+      - name: Install Emacs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends emacs-nox
+
+      # Reads every form without evaluating it, so no packages are needed.
+      - name: Parse Emacs Lisp
+        run: |
+          for file in dot.emacs.d/init.el dot.emacs.d/inits/*.el; do
+            echo "$file"
+            FILE="$file" emacs -Q --batch --eval '
+              (with-temp-buffer
+                (insert-file-contents (getenv "FILE"))
+                (emacs-lisp-mode)
+                (check-parens)
+                (condition-case nil
+                    (while t (read (current-buffer)))
+                  (end-of-file nil)))'
+          done
