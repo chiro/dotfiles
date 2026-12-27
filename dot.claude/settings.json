@@ -47,7 +47,6 @@
   "permissions": {
     "allow": [
       "Bash(git status*)",
-      "Bash(git show*)",
       "Bash(cargo *)",
       "Bash(cargo-*)",
       "Bash(rustup *)",
