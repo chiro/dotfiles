@@ -187,3 +187,13 @@ prefix_rule(
         "virsh --readonly -c qemu:///session net-list --all",
     ],
 )
+prefix_rule(
+    pattern=["virsh", "--readonly", "-c", "qemu:///system", "net-info"],
+    decision="allow",
+    justification="Inspect a local libvirt network",
+    match=["virsh --readonly -c qemu:///system net-info default"],
+    not_match=[
+        "virsh -c qemu:///system net-info default",
+        "virsh --readonly -c qemu:///session net-info default",
+    ],
+)
