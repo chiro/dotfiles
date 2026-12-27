@@ -47,6 +47,15 @@ separate directory and prints the backup paths. For example, a previous
 To restore it, remove the new symlink and move the saved file back to its
 original path.
 
+The `dot.` prefix represents a leading dot in the installed name. For example,
+`~/.bashrc` points to `dot.bashrc`. Keeping user settings in `dot.claude/`
+prevents Claude Code from loading them as project settings in this checkout.
+The root `CLAUDE.md` still provides project guidance.
+
+When upgrading an older checkout, check the old `.emacs.d/` in the repository
+for local files such as `custom-file.el`. Git moves only tracked files. Move
+any local state you want to keep into `dot.emacs.d/` before starting Emacs.
+
 Git uses `dot.gitignore` as the global excludes file via `~/.gitignore`.
 The root `.gitignore` only applies to this checkout.
 
@@ -54,21 +63,21 @@ The script creates these links:
 
 | Repository path | Installed path |
 | --- | --- |
-| `.emacs.d/` | `~/.emacs.d` |
-| `.bashrc`, `.bash_aliases` | `~/.bashrc`, `~/.bash_aliases` |
-| `.gitconfig`, `dot.gitignore` | `~/.gitconfig`, `~/.gitignore` |
-| `.gemrc` | `~/.gemrc` |
-| `.tmux.conf` | `~/.config/tmux/tmux.conf` |
-| `.xprofile` | `~/.xprofile` |
-| `.xmonad/xmonad.hs` | `~/.xmonad/xmonad.hs` |
+| `dot.emacs.d/` | `~/.emacs.d` |
+| `dot.bashrc`, `dot.bash_aliases` | `~/.bashrc`, `~/.bash_aliases` |
+| `dot.gitconfig`, `dot.gitignore` | `~/.gitconfig`, `~/.gitignore` |
+| `dot.gemrc` | `~/.gemrc` |
+| `dot.tmux.conf` | `~/.config/tmux/tmux.conf` |
+| `dot.xprofile` | `~/.xprofile` |
+| `dot.xmonad/xmonad.hs` | `~/.xmonad/xmonad.hs` |
 | `polybar.config.ini`, `polybar.launch.sh` | `~/.config/polybar/` |
 | `river/init` | `~/.config/river/init` |
 | `seki/Main.hs`, `seki/PortedConfig.hs`, `seki/seki-user.cabal` | `~/.config/seki/` |
 | `waybar/config.jsonc`, `waybar/seki.py`, `waybar/style.css` | `~/.config/waybar/` |
-| `.claude/` shared settings and agents | `~/.claude/` |
-| `.claude/rules/pstack-models.md` | `~/.claude/rules/pstack-models.md` |
-| `codex/rules/` | `~/.codex/rules` |
-| `codex/skills/simplify/` | `~/.codex/skills/simplify` |
+| `dot.claude/` shared settings and agents | `~/.claude/` |
+| `dot.claude/rules/pstack-models.md` | `~/.claude/rules/pstack-models.md` |
+| `dot.codex/rules/` | `~/.codex/rules` |
+| `dot.codex/skills/simplify/` | `~/.codex/skills/simplify` |
 | `alacritty.toml` | `~/.config/alacritty/alacritty.toml` |
 | `herdr.config.toml` | `~/.config/herdr/config.toml` |
 

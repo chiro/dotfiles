@@ -1,7 +1,9 @@
 # Emacs writes packages and local state beside init.el.
-/.emacs.d/*
-!/.emacs.d/init.el
-!/.emacs.d/inits/
+/dot.emacs.d/*
+!/dot.emacs.d/init.el
+!/dot.emacs.d/inits/
+# Older checkouts can leave untracked state at the original path.
+/.emacs.d/
 *.elc
 *~
 
@@ -9,7 +11,9 @@
 .claude/
 .codex/
 !/CLAUDE.md
-!/.xmonad/CLAUDE.md
+!/dot.xmonad/CLAUDE.md
+!/dot.claude/CLAUDE.md
+/dot.claude/settings.local.json
 
 # Waybar tests
 __pycache__/

@@ -166,24 +166,24 @@ link_config() {
     fi
 }
 
-link_config "$DOTFILES_DIR/.emacs.d" .emacs.d
+link_config "$DOTFILES_DIR/dot.emacs.d" .emacs.d
 
 # bash
-link_config "$DOTFILES_DIR/.bash_aliases" .bash_aliases
-link_config "$DOTFILES_DIR/.bashrc" .bashrc
+link_config "$DOTFILES_DIR/dot.bash_aliases" .bash_aliases
+link_config "$DOTFILES_DIR/dot.bashrc" .bashrc
 
 # git
-link_config "$DOTFILES_DIR/.gitconfig" .gitconfig
+link_config "$DOTFILES_DIR/dot.gitconfig" .gitconfig
 link_config "$DOTFILES_DIR/dot.gitignore" .gitignore
 
-link_config "$DOTFILES_DIR/.gemrc" .gemrc
+link_config "$DOTFILES_DIR/dot.gemrc" .gemrc
 
 # tmux
-link_config "$DOTFILES_DIR/.tmux.conf" .config/tmux/tmux.conf
+link_config "$DOTFILES_DIR/dot.tmux.conf" .config/tmux/tmux.conf
 
 # X/XMonad
-link_config "$DOTFILES_DIR/.xprofile" .xprofile
-link_config "$DOTFILES_DIR/.xmonad/xmonad.hs" .xmonad/xmonad.hs
+link_config "$DOTFILES_DIR/dot.xprofile" .xprofile
+link_config "$DOTFILES_DIR/dot.xmonad/xmonad.hs" .xmonad/xmonad.hs
 link_config "$DOTFILES_DIR/polybar.config.ini" .config/polybar/config.ini
 link_config "$DOTFILES_DIR/polybar.launch.sh" .config/polybar/launch.sh
 
@@ -224,14 +224,14 @@ if ! fc-list : family 2>/dev/null | grep -F "Symbols Nerd Font Mono" >/dev/null;
 fi
 
 # Claude Code
-link_config "$DOTFILES_DIR/.claude/CLAUDE.md" .claude/CLAUDE.md
-link_config "$DOTFILES_DIR/.claude/settings.json" .claude/settings.json
-link_config "$DOTFILES_DIR/.claude/agents/code-searcher.md" .claude/agents/code-searcher.md
-link_config "$DOTFILES_DIR/.claude/rules/pstack-models.md" .claude/rules/pstack-models.md
+link_config "$DOTFILES_DIR/dot.claude/CLAUDE.md" .claude/CLAUDE.md
+link_config "$DOTFILES_DIR/dot.claude/settings.json" .claude/settings.json
+link_config "$DOTFILES_DIR/dot.claude/agents/code-searcher.md" .claude/agents/code-searcher.md
+link_config "$DOTFILES_DIR/dot.claude/rules/pstack-models.md" .claude/rules/pstack-models.md
 
 # Codex discovers regular rule files inside a symlinked rules directory.
-link_config "$DOTFILES_DIR/codex/rules" .codex/rules
-link_config "$DOTFILES_DIR/codex/skills/simplify" .codex/skills/simplify
+link_config "$DOTFILES_DIR/dot.codex/rules" .codex/rules
+link_config "$DOTFILES_DIR/dot.codex/skills/simplify" .codex/skills/simplify
 
 # sanitize-artifacts has no license upstream, so download it instead of vendoring it.
 # Pinned to a commit so upstream changes are reviewed before agents load them.

@@ -27,25 +27,25 @@ The installation table in [README.md](README.md) maps sources to destinations.
 - Wayland uses river, seki and Waybar. `river/init` sets the session environment
   and launches seki. `seki/Main.hs` selects `dailyConfig` in
   `seki/PortedConfig.hs`. Waybar reads seki state through `waybar/seki.py`.
-- The X11 setup uses `.xprofile`, `.xmonad/xmonad.hs`, `polybar.config.ini`
-  and `polybar.launch.sh`. See [.xmonad/CLAUDE.md](.xmonad/CLAUDE.md) for
+- The X11 setup uses `dot.xprofile`, `dot.xmonad/xmonad.hs`, `polybar.config.ini`
+  and `polybar.launch.sh`. See [dot.xmonad/CLAUDE.md](dot.xmonad/CLAUDE.md) for
   XMonad details. Keep changes specific to the requested desktop session.
-- Emacs 29+ uses built-in `use-package` with MELPA. `.emacs.d/init.el` loads
-  `.emacs.d/inits/` in filename order via `init-loader`. Follow the numeric
+- Emacs 29+ uses built-in `use-package` with MELPA. `dot.emacs.d/init.el` loads
+  `dot.emacs.d/inits/` in filename order via `init-loader`. Follow the numeric
   prefixes for new modules (00–09 core, 10–19 navigation and completion,
   20–39 languages and modes, 40 LSP, 90+ UI and utilities).
-- Shell settings live in `.bashrc` and `.bash_aliases`. Other entry points are
-  `alacritty.toml`, `.tmux.conf`, `.gitconfig` and `dot.gitignore` (global Git excludes).
+- Shell settings live in `dot.bashrc` and `dot.bash_aliases`. Other entry points are
+  `alacritty.toml`, `dot.tmux.conf`, `dot.gitconfig` and `dot.gitignore` (global Git excludes).
 
 ## Agent configuration
 
 - Keep shared repository instructions here. The root `CLAUDE.md` imports
-  this file. The separate `.claude/CLAUDE.md` is installed as user-wide
+  this file. The separate `dot.claude/CLAUDE.md` is installed as user-wide
   guidance. Keep project-specific instructions out of it.
-- `.claude/settings.json`, selected agents and `.claude/rules/pstack-models.md`
+- `dot.claude/settings.json`, selected agents and `dot.claude/rules/pstack-models.md`
   also apply across projects. Check for changes written by Claude Code.
-  The ignore rules cover `.claude/`, so inspect each new file individually.
-- `codex/rules/` is linked as a directory. Keep command approvals narrow.
+  Keep local Claude Code overrides in the ignored `.claude/` directory.
+- `dot.codex/rules/` is linked as a directory. Keep command approvals narrow.
   A prefix also matches later arguments. Include `justification`, `match` and
   `not_match` examples for new rules. Check at least one nearby command that
   should remain outside the approval.
@@ -57,15 +57,15 @@ Run checks relevant to the change from the repository root.
 - Installer and shell scripts — `bash -n install.sh`, `shellcheck install.sh`
   and `sh -n river/init`. Use the script's own shell for syntax checks.
 - Waybar helper — `python3 -B -m unittest discover -s waybar -p 'test_*.py'`.
-- Claude Code — `python3 -m json.tool .claude/settings.json >/dev/null`.
+- Claude Code — `python3 -m json.tool dot.claude/settings.json >/dev/null`.
   Waybar uses JSONC, which permits comments.
 - Codex rules — use `codex execpolicy check` to inspect the decision without
   running the command. For example, only the first call should match an
   allow rule for the local QEMU connection.
 
   ```sh
-  codex execpolicy check -r codex/rules/default.rules -- virsh --readonly -c qemu:///system list --all
-  codex execpolicy check -r codex/rules/default.rules -- virsh -c qemu:///system list --all
+  codex execpolicy check -r dot.codex/rules/default.rules -- virsh --readonly -c qemu:///system list --all
+  codex execpolicy check -r dot.codex/rules/default.rules -- virsh -c qemu:///system list --all
   ```
 
 - Preserve unrelated changes. When committing, stage only the intended

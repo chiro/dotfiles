@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-This is a personal dotfiles repository containing configurations for various Linux desktop tools and applications. The `.xmonad` directory contains XMonad window manager configuration written in Haskell.
+This is a personal dotfiles repository containing configurations for various Linux desktop tools and applications. The `dot.xmonad` directory contains XMonad window manager configuration written in Haskell.
 
 ## XMonad Configuration
 
