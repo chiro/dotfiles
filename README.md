@@ -124,6 +124,9 @@ missing. Search for **SKK**, add it to the current group alongside your
 keyboard and Mozc (if installed), and click **Apply**.
 
 Pacman installs the standard dictionary (`SKK-JISYO.L`) through `skk-jisyo`.
+DDSKK in Emacs also uses `/usr/share/skk/SKK-JISYO.L` when it is readable, and
+otherwise falls back to the dictionary bundled with Emacs.
+
 By default, Fcitx 5 stores learned entries in
 `~/.local/share/fcitx5/skk/user.dict`, separate from the `~/.skk-jisyo`
 dictionary used by DDSKK in Emacs.
