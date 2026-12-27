@@ -43,6 +43,7 @@
     }
   },
   "tui": "fullscreen",
+  "agentPushNotifEnabled": true,
   "permissions": {
     "allow": [
       "Bash(git log*)",
