@@ -174,7 +174,7 @@ link_config "$DOTFILES_DIR/.bashrc" .bashrc
 
 # git
 link_config "$DOTFILES_DIR/.gitconfig" .gitconfig
-link_config "$DOTFILES_DIR/.gitignore" .gitignore
+link_config "$DOTFILES_DIR/dot.gitignore" .gitignore
 
 link_config "$DOTFILES_DIR/.gemrc" .gemrc
 

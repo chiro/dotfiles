@@ -47,13 +47,16 @@ separate directory and prints the backup paths. For example, a previous
 To restore it, remove the new symlink and move the saved file back to its
 original path.
 
+Git uses `dot.gitignore` as the global excludes file via `~/.gitignore`.
+The root `.gitignore` only applies to this checkout.
+
 The script creates these links:
 
 | Repository path | Installed path |
 | --- | --- |
 | `.emacs.d/` | `~/.emacs.d` |
 | `.bashrc`, `.bash_aliases` | `~/.bashrc`, `~/.bash_aliases` |
-| `.gitconfig`, `.gitignore` | `~/.gitconfig`, `~/.gitignore` |
+| `.gitconfig`, `dot.gitignore` | `~/.gitconfig`, `~/.gitignore` |
 | `.gemrc` | `~/.gemrc` |
 | `.tmux.conf` | `~/.config/tmux/tmux.conf` |
 | `.xprofile` | `~/.xprofile` |

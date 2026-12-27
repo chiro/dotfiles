@@ -1,0 +1,73 @@
+## Emacs
+*~
+
+## C, C++
+### Compiled Object files
+*.slo
+*.lo
+*.o
+*.ko
+*.obj
+
+### Compiled libraries
+*.so
+*.dll
+*.la
+*.a
+
+### Executables
+*.exe
+*.out
+
+## Coq
+*.vo
+*.glob
+*.v.d
+
+## Elisp
+*.elc
+
+## Haskell
+dist/
+cabal-dev/
+*.o
+*.hi
+*.chi
+*.chs.h
+.cabal-sandbox/
+cabal.sandbox.config
+
+## OCaml
+*.annot
+*.cmo
+*.cma
+*.cmi
+*.a
+*.o
+*.cmx
+*.cmxa
+*.cmxs
+
+## Vagrant
+.vagrant/
+
+## Ruby
+/.bundle/
+/vendor/
+
+# direnv
+.envrc
+
+# qemu image
+*.qcow2
+
+# claude code
+CLAUDE.md
+!/CLAUDE.md
+.claude/
+
+# Codex
+.codex
+
+## Python
+__pycache__/

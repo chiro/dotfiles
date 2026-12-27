@@ -1,89 +1,15 @@
-## Emacs
-*~
-tramp
-auto-save-list
-.emacs.d/custom-file.el
-.emacs.d/.lsp-session-v1
-.emacs.d/elisp
-.emacs.d/eln-cache
-.emacs.d/elpa/
-.emacs.d/projectile-bookmarks.eld
-.emacs.d/recentf
-.emacs.d/transient
-.emacs.d/url
-/eshell/history
-/eshell/lastdir
-
-## C, C++
-### Compiled Object files
-*.slo
-*.lo
-*.o
-*.ko
-*.obj
-
-### Compiled libraries
-*.so
-*.dll
-*.la
-*.a
-
-### Executables
-*.exe
-*.out
-
-## Coq
-*.vo
-*.glob
-*.v.d
-
-## Elisp
+# Emacs writes packages and local state beside init.el.
+/.emacs.d/*
+!/.emacs.d/init.el
+!/.emacs.d/inits/
 *.elc
+*~
 
-## Haskell
-dist/
-cabal-dev/
-*.o
-*.hi
-*.chi
-*.chs.h
-.cabal-sandbox/
-cabal.sandbox.config
-
-## OCaml
-*.annot
-*.cmo
-*.cma
-*.cmi
-*.a
-*.o
-*.cmx
-*.cmxa
-*.cmxs
-
-## Vagrant
-.vagrant/
-
-## Ruby
-/.bundle/
-/vendor/
-
-# direnv
-.envrc
-
-# qemu image
-*.qcow2
-
-# claude code
-CLAUDE.md
+# Local agent settings and repository guidance.
+.claude/
+.codex/
 !/CLAUDE.md
 !/.xmonad/CLAUDE.md
-.claude/
 
-# Codex
-.codex
-
-**/.claude/settings.local.json
-
-## Python
+# Waybar tests
 __pycache__/

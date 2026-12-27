@@ -35,7 +35,7 @@ The installation table in [README.md](README.md) maps sources to destinations.
   prefixes for new modules (00–09 core, 10–19 navigation and completion,
   20–39 languages and modes, 40 LSP, 90+ UI and utilities).
 - Shell settings live in `.bashrc` and `.bash_aliases`. Other entry points are
-  `alacritty.toml`, `.tmux.conf`, `.gitconfig` and `.gitignore`.
+  `alacritty.toml`, `.tmux.conf`, `.gitconfig` and `dot.gitignore` (global Git excludes).
 
 ## Agent configuration
 
