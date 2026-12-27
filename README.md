@@ -35,6 +35,18 @@ wmenu, and `xkbcli` must already be available.
 ./install.sh
 ```
 
+The installer leaves correct links in place. It moves conflicting files,
+directories (including a real `~/.emacs.d`), and broken or incorrect symlinks
+to a private backup directory before creating new links. When backing up a
+symlink, it leaves the file or directory it points to untouched.
+
+The first conflict creates a directory under
+`${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/backups/`. Each run uses a
+separate directory and prints the backup paths. For example, a previous
+`~/.config/tmux/tmux.conf` is saved as `install.XXXXXX/.config/tmux/tmux.conf`.
+To restore it, remove the new symlink and move the saved file back to its
+original path.
+
 The script creates these links:
 
 | Repository path | Installed path |
@@ -62,17 +74,13 @@ because that file names machine-specific Nix store paths. The installer
 compiles `~/.config/seki/keymap.xkb` with `xkbcli` when it is missing. After
 you edit the seki configuration, run `seki --recompile` or press Mod-q.
 
-If `~/.emacs.d` is already a real directory, the current installer leaves it
-untouched; move it aside before installing if you want the repository version.
-
 The installer links only the pstack model preferences in `~/.claude/rules/`.
-If an existing regular file differs, it saves a copy as
-`~/.claude/pstack-models.md.backup.XXXXXX` before creating the link.
-
 Codex rules use a directory symlink because Codex skips symlinked rule files.
-If `~/.codex/rules` is a real directory, the installer backs it up under
-`~/.codex/rules.backup.XXXXXX/rules` before creating the link. Restart Codex
-after installation to load the rules.
+Restart Codex after installation to load the rules.
+
+The installer also downloads `sanitize-artifacts` to
+`~/.codex/skills/sanitize-artifacts` and links that directory into
+`~/.claude/skills/`.
 
 The `simplify` skill reviews code for unnecessary complexity and applies focused
 simplifications. Invoke it with, for example, `$simplify this change` or

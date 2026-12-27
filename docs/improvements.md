@@ -81,9 +81,12 @@ Ordered by severity. Check items off as they are fixed.
   binary in `~/.asdf/asdf`. The installer sets missing defaults with
   `asdf set -u` for all five tools, including Ruby.
 
-- [ ] **Remaining `install.sh` inconsistencies.** The `~/.emacs.d`
-  symlink is silently skipped if a real directory already exists; nothing installs
-  the programs the configs depend on (xmonad, polybar, alacritty, nitrogen, fcitx5,
+- [x] **Back up conflicting paths before creating symlinks.** `install.sh`
+  uses `link_config` for all managed links, including `~/.emacs.d`, Claude
+  preferences and Codex rules.
+
+- [ ] **Desktop dependencies.** `install.sh` does not install the programs the
+  configs depend on (xmonad, polybar, alacritty, nitrogen, fcitx5,
   xscreensaver, brightnessctl, and the RictyDiminished font used by both alacritty and
   polybar — only the Nerd Font symbols are handled).
 

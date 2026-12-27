@@ -131,31 +131,61 @@ ensure_asdf_tool() {
 )
 
 # Create symlinks
-if [[ ! -d "${HOME}"/.emacs.d ]]; then
-    ln -sf "${DOTFILES_DIR}"/.emacs.d "${HOME}"/.emacs.d
-fi
+# The second argument is relative to HOME, both here and in the backup tree.
+backup_dir=
+link_config() {
+    local source=$1 target="$HOME/$2" backup=
+    if [[ ! -e "$source" ]]; then
+        echo "Missing link source: $source" >&2
+        return 1
+    fi
+    # Also handles relative links and parents already linked into the checkout.
+    if [[ "$target" -ef "$source" ]]; then
+        return 0
+    fi
+
+    mkdir -p -- "${target%/*}"
+    if [[ -e "$target" || -L "$target" ]]; then
+        if [[ -z "$backup_dir" ]]; then
+            local root="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/backups"
+            mkdir -p -- "$root"
+            backup_dir=$(mktemp -d "$root/install.XXXXXX")
+        fi
+        backup="$backup_dir/$2"
+        mkdir -p -- "${backup%/*}"
+        mv -T -- "$target" "$backup"
+        echo "Saved $target to $backup"
+    fi
+
+    # Never follow an existing directory or overwrite a newly created target.
+    if ! ln -sT -- "$source" "$target"; then
+        if [[ -n "$backup" ]]; then
+            mv -nT -- "$backup" "$target"
+        fi
+        return 1
+    fi
+}
+
+link_config "$DOTFILES_DIR/.emacs.d" .emacs.d
 
 # bash
-ln -sf "${DOTFILES_DIR}"/.bash_aliases "${HOME}"/.bash_aliases
-ln -sf "${DOTFILES_DIR}"/.bashrc "${HOME}"/.bashrc
+link_config "$DOTFILES_DIR/.bash_aliases" .bash_aliases
+link_config "$DOTFILES_DIR/.bashrc" .bashrc
 
 # git
-ln -sf "${DOTFILES_DIR}"/.gitconfig "${HOME}"/.gitconfig
-ln -sf "${DOTFILES_DIR}"/.gitignore "${HOME}"/.gitignore
+link_config "$DOTFILES_DIR/.gitconfig" .gitconfig
+link_config "$DOTFILES_DIR/.gitignore" .gitignore
 
-ln -sf "${DOTFILES_DIR}"/.gemrc "${HOME}"/.gemrc
+link_config "$DOTFILES_DIR/.gemrc" .gemrc
 
 # tmux
-mkdir -p "${HOME}"/.config/tmux
-ln -sf "${DOTFILES_DIR}"/.tmux.conf "${HOME}"/.config/tmux/tmux.conf
+link_config "$DOTFILES_DIR/.tmux.conf" .config/tmux/tmux.conf
 
 # X/XMonad
-ln -sf "${DOTFILES_DIR}"/.xprofile "${HOME}"/.xprofile
-mkdir -p "${HOME}"/.xmonad
-ln -sf "${DOTFILES_DIR}"/.xmonad/xmonad.hs "${HOME}"/.xmonad/xmonad.hs
-mkdir -p "${HOME}"/.config/polybar
-ln -sf "${DOTFILES_DIR}"/polybar.config.ini "${HOME}"/.config/polybar/config.ini
-ln -sf "${DOTFILES_DIR}"/polybar.launch.sh "${HOME}"/.config/polybar/launch.sh
+link_config "$DOTFILES_DIR/.xprofile" .xprofile
+link_config "$DOTFILES_DIR/.xmonad/xmonad.hs" .xmonad/xmonad.hs
+link_config "$DOTFILES_DIR/polybar.config.ini" .config/polybar/config.ini
+link_config "$DOTFILES_DIR/polybar.launch.sh" .config/polybar/launch.sh
 
 # river/seki
 # The Nix result link is also the GC root that keeps the delivery's closure alive.
@@ -169,21 +199,18 @@ if [[ ! -e "${SEKI_DELIVERY}" ]]; then
         echo "nix not found. Skipping the seki build." >&2
     fi
 fi
-mkdir -p "${HOME}"/.config/river
-ln -sf "${DOTFILES_DIR}"/river/init "${HOME}"/.config/river/init
+link_config "$DOTFILES_DIR/river/init" .config/river/init
 # seki generates cabal.project itself because it names Nix store paths.
-mkdir -p "${HOME}"/.config/seki
 for file in Main.hs PortedConfig.hs seki-user.cabal; do
-    ln -sf "${DOTFILES_DIR}"/seki/"${file}" "${HOME}"/.config/seki/"${file}"
+    link_config "$DOTFILES_DIR/seki/$file" ".config/seki/$file"
 done
 if [[ ! -f "${HOME}"/.config/seki/keymap.xkb ]]; then
     xkbcli compile-keymap --rules evdev --model pc105 --layout us --options ctrl:nocaps \
         > "${HOME}"/.config/seki/keymap.xkb
 fi
-mkdir -p "${HOME}"/.config/waybar
-ln -sf "${DOTFILES_DIR}"/waybar/config.jsonc "${HOME}"/.config/waybar/config.jsonc
-ln -sf "${DOTFILES_DIR}"/waybar/seki.py "${HOME}"/.config/waybar/seki.py
-ln -sf "${DOTFILES_DIR}"/waybar/style.css "${HOME}"/.config/waybar/style.css
+link_config "$DOTFILES_DIR/waybar/config.jsonc" .config/waybar/config.jsonc
+link_config "$DOTFILES_DIR/waybar/seki.py" .config/waybar/seki.py
+link_config "$DOTFILES_DIR/waybar/style.css" .config/waybar/style.css
 
 # Read all of fc-list's output so SIGPIPE cannot mask a match under pipefail.
 if ! fc-list : family 2>/dev/null | grep -F "Symbols Nerd Font Mono" >/dev/null; then
@@ -197,33 +224,14 @@ if ! fc-list : family 2>/dev/null | grep -F "Symbols Nerd Font Mono" >/dev/null;
 fi
 
 # Claude Code
-mkdir -p "${HOME}"/.claude/agents
-ln -sf "${DOTFILES_DIR}"/.claude/CLAUDE.md "${HOME}"/.claude/CLAUDE.md
-ln -sf "${DOTFILES_DIR}"/.claude/settings.json "${HOME}"/.claude/settings.json
-ln -sf "${DOTFILES_DIR}"/.claude/agents/code-searcher.md "${HOME}"/.claude/agents/code-searcher.md
+link_config "$DOTFILES_DIR/.claude/CLAUDE.md" .claude/CLAUDE.md
+link_config "$DOTFILES_DIR/.claude/settings.json" .claude/settings.json
+link_config "$DOTFILES_DIR/.claude/agents/code-searcher.md" .claude/agents/code-searcher.md
+link_config "$DOTFILES_DIR/.claude/rules/pstack-models.md" .claude/rules/pstack-models.md
 
-# Claude Code pstack model preferences
-mkdir -p "${HOME}"/.claude/rules
-PSTACK_SOURCE="${DOTFILES_DIR}/.claude/rules/pstack-models.md"
-PSTACK_TARGET="${HOME}/.claude/rules/pstack-models.md"
-if [[ -f "${PSTACK_TARGET}" && ! -L "${PSTACK_TARGET}" ]] && ! cmp -s "${PSTACK_SOURCE}" "${PSTACK_TARGET}"; then
-    PSTACK_BACKUP="$(mktemp "${HOME}"/.claude/pstack-models.md.backup.XXXXXX)"
-    cp "${PSTACK_TARGET}" "${PSTACK_BACKUP}"
-    echo "Existing pstack model preferences saved to ${PSTACK_BACKUP}"
-fi
-ln -sfnT "${PSTACK_SOURCE}" "${PSTACK_TARGET}"
-
-# Codex
-mkdir -p "${HOME}"/.codex
 # Codex discovers regular rule files inside a symlinked rules directory.
-if [[ -d "${HOME}"/.codex/rules && ! -L "${HOME}"/.codex/rules ]]; then
-    CODEX_RULES_BACKUP="$(mktemp -d "${HOME}"/.codex/rules.backup.XXXXXX)"
-    mv "${HOME}"/.codex/rules "${CODEX_RULES_BACKUP}"/rules
-    echo "Existing Codex rules saved to ${CODEX_RULES_BACKUP}/rules"
-fi
-ln -sfnT "${DOTFILES_DIR}"/codex/rules "${HOME}"/.codex/rules
-mkdir -p "${HOME}"/.codex/skills
-ln -sfnT "${DOTFILES_DIR}"/codex/skills/simplify "${HOME}"/.codex/skills/simplify
+link_config "$DOTFILES_DIR/codex/rules" .codex/rules
+link_config "$DOTFILES_DIR/codex/skills/simplify" .codex/skills/simplify
 
 # sanitize-artifacts has no license upstream, so download it instead of vendoring it.
 # Pinned to a commit so upstream changes are reviewed before agents load them.
@@ -235,16 +243,13 @@ mkdir -p "${HOME}"/.codex/skills/sanitize-artifacts/agents
 for file in SKILL.md agents/openai.yaml; do
     curl -fsSL -o "${HOME}"/.codex/skills/sanitize-artifacts/"${file}" "${SANITIZE_ARTIFACTS_URL}"/"${file}"
 done
-mkdir -p "${HOME}"/.claude/skills
-ln -sfnT "${HOME}"/.codex/skills/sanitize-artifacts "${HOME}"/.claude/skills/sanitize-artifacts
+link_config "$HOME/.codex/skills/sanitize-artifacts" .claude/skills/sanitize-artifacts
 
 # Alacritty
-mkdir -p "${HOME}"/.config/alacritty
-ln -sf "${DOTFILES_DIR}"/alacritty.toml "${HOME}"/.config/alacritty/alacritty.toml
+link_config "$DOTFILES_DIR/alacritty.toml" .config/alacritty/alacritty.toml
 if [[ ! -d "${HOME}"/.config/alacritty/themes ]]; then
     git clone https://github.com/alacritty/alacritty-theme "${HOME}"/.config/alacritty/themes
 fi
 
 # herdr
-mkdir -p "${HOME}"/.config/herdr
-ln -sf "${DOTFILES_DIR}"/herdr.config.toml "${HOME}"/.config/herdr/config.toml
+link_config "$DOTFILES_DIR/herdr.config.toml" .config/herdr/config.toml

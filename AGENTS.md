@@ -12,11 +12,13 @@ The installation table in [README.md](README.md) maps sources to destinations.
   (Ruby, ghq, peco, uv and Node.js), installs missing font symbols and creates
   links. It can invoke sudo, download files and replace existing paths.
 - For routine validation, test the affected installer block with a temporary
-  `HOME`. A temporary home alone does not isolate package installs. Check a
-  fresh install, an existing destination and a second run.
-- When adding a managed file, update `install.sh` and the README link table
-  unless an existing directory link already covers it. Preserve unrelated
-  files and back up conflicting local data before replacing it.
+  `HOME` and unset or redirect `XDG_STATE_HOME` to keep backups there. A
+  temporary home alone does not isolate package installs. Check a fresh
+  install, an existing destination and a second run.
+- For new managed links, use `link_config` in `install.sh` with an absolute
+  source and a destination relative to `$HOME`. It backs up conflicting paths.
+  Preserve unrelated files and update the README link table. Files already
+  covered by a directory link need no separate entry.
 - Keep credentials, personal dictionaries, editor history and generated
   machine-specific files out of Git. Review untracked files before staging.
 
