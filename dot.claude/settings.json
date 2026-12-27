@@ -46,7 +46,6 @@
   "agentPushNotifEnabled": true,
   "permissions": {
     "allow": [
-      "Bash(git diff*)",
       "Bash(git status*)",
       "Bash(git show*)",
       "Bash(cargo *)",
