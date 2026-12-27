@@ -115,3 +115,12 @@ prefix_rule(
     match=["herdr pane list", "herdr pane process-info --current"],
     not_match=["herdr pane read", "herdr pane run", "herdr pane close"],
 )
+
+# libvirt
+prefix_rule(
+    pattern=["virsh", "-c", "qemu:///system", "capabilities"],
+    decision="allow",
+    justification="Inspect host capabilities for the local system QEMU connection",
+    match=["virsh -c qemu:///system capabilities"],
+    not_match=["virsh -c qemu:///session capabilities", "virsh -c qemu:///system start example"],
+)
