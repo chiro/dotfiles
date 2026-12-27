@@ -1,5 +1,3 @@
-prefix_rule(pattern=["cabal", "test"], decision="allow")
-
 # Git read-only commands.
 prefix_rule(
     pattern=[
