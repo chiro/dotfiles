@@ -60,6 +60,9 @@ Run checks relevant to the change from the repository root.
 
 - Installer and shell scripts — `bash -n install.sh`, `shellcheck install.sh`
   and `sh -n river/init`. Use the script's own shell for syntax checks.
+- Installer links and backups — `python3 -B -m unittest discover -s tests -p 'test_*.py'`.
+  The tests run all of `install.sh` in a temporary home with external commands
+  stubbed. Extend them when changing what the installer links or replaces.
 - Waybar helper — `python3 -B -m unittest discover -s waybar -p 'test_*.py'`.
 - Claude Code — `python3 -m json.tool dot.claude/settings.json >/dev/null`.
   Waybar uses JSONC, which permits comments.
