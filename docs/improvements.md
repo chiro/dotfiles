@@ -77,10 +77,11 @@ Ordered by severity. Check items off as they are fixed.
   deps (line 15) but `pacman -S` for the font (line 78). On an Arch box the ruby
   branch dies, and `set -e` aborts the whole script. Pick one or detect the distro.
 
-- [ ] **`install.sh` inconsistencies.** Ruby is the only asdf tool without an
-  `asdf global`; asdf is pinned to the aging v0.13.1 release. The pin means
-  `asdf global` will not spontaneously disappear, but upgrading to the rewritten Go
-  implementation in 0.16+ requires replacing it with `asdf set`. The `~/.emacs.d`
+- [x] **Use the same asdf setup in Bash and `install.sh`.** Both use the Go
+  binary in `~/.asdf/asdf`. The installer sets missing defaults with
+  `asdf set -u` for all five tools, including Ruby.
+
+- [ ] **Remaining `install.sh` inconsistencies.** The `~/.emacs.d`
   symlink is silently skipped if a real directory already exists; nothing installs
   the programs the configs depend on (xmonad, polybar, alacritty, nitrogen, fcitx5,
   xscreensaver, brightnessctl, and the RictyDiminished font used by both alacritty and

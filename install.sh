@@ -24,18 +24,56 @@ install_packages() {
     esac
 }
 
-if [[ ! -d "${HOME}"/.asdf ]]; then
-    echo "asdf not found. Installing..."
-    git clone https://github.com/asdf-vm/asdf.git "${HOME}"/.asdf --branch v0.13.1
-    echo "asdf is installed."
+ASDF_VERSION=v0.20.3
+
+install_asdf_binary() (
+    local arch checksum tmp
+    case "$(uname -m)" in
+        x86_64)
+            arch=amd64
+            checksum=25b1521a800d1f6b4428666e17bea39e6f6775823b0713695a884b0589ccab13
+            ;;
+        aarch64|arm64)
+            arch=arm64
+            checksum=afb98cf77bdf44742f8b59690b01e60c41111d58176e67eb683c9ed87dcd95ca
+            ;;
+        i?86)
+            arch=386
+            checksum=41ed7637bf4baf4016b20f28ef82f46a64d4bf626a61b253c2f812f207950c29
+            ;;
+        *)
+            echo "Unsupported architecture for asdf: $(uname -m)" >&2
+            exit 1
+            ;;
+    esac
+
+    mkdir -p "$HOME/.asdf"
+    tmp=$(mktemp -d "$HOME/.asdf/.install.XXXXXX")
+    trap 'rm -rf -- "$tmp"' EXIT
+    curl -fsSL -o "$tmp/asdf.tar.gz" \
+        "https://github.com/asdf-vm/asdf/releases/download/$ASDF_VERSION/asdf-$ASDF_VERSION-linux-$arch.tar.gz"
+    echo "$checksum  $tmp/asdf.tar.gz" | sha256sum -c -
+    tar -xzf "$tmp/asdf.tar.gz" -C "$tmp" asdf
+    mv -T --backup=numbered "$tmp/asdf" "$HOME/.asdf/asdf"
+)
+
+if ! command -v curl >/dev/null || ! command -v unzip >/dev/null; then
+    install_packages curl unzip
 fi
 
-if [[ ! -f "${HOME}"/.asdf/shims/ruby ]]; then
-    echo "ruby not found. Installing..."
+# Local builds may omit the leading v in the version string.
+current_asdf=$("$HOME/.asdf/asdf" version 2>/dev/null || true)
+current_asdf=${current_asdf%% *}
+if [[ ${current_asdf#v} != "${ASDF_VERSION#v}" ]]; then
+    install_asdf_binary
+fi
+export PATH="$HOME/.asdf:${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
+
+install_ruby_dependencies() {
     case "${PACKAGE_MANAGER}" in
         pacman)
             install_packages base-devel rust openssl libyaml readline zlib gmp ncurses \
-                libffi gdbm libdb
+                libffi gdbm
             ;;
         apt)
             install_packages autoconf patch build-essential rustc libssl-dev \
@@ -43,37 +81,54 @@ if [[ ! -f "${HOME}"/.asdf/shims/ruby ]]; then
                 libffi-dev libgdbm-dev libdb-dev uuid-dev
             ;;
     esac
-    asdf plugin add ruby
-    asdf install ruby latest
-fi
+}
 
-if [[ ! -f "${HOME}"/.asdf/shims/ghq ]]; then
-    echo "ghq not found. Installing..."
-    asdf plugin add ghq
-    asdf install ghq latest
-    asdf global ghq latest
-fi
+ensure_asdf_tool() {
+    local tool=$1 version current
+    if current=$(asdf current "$tool"); then
+        return
+    elif [[ $? != 126 ]]; then
+        # A version is configured but missing. Leave external selections alone.
+        if grep -Eq "^${tool}[[:space:]]+(system([[:space:]]|$)|path:)" <<< "$current"; then
+            return
+        fi
+        if [[ $tool == ruby ]]; then
+            install_ruby_dependencies
+        fi
+        asdf install "$tool"
+        return
+    fi
 
-if [[ ! -f "${HOME}"/.asdf/shims/peco ]]; then
-    echo "peco not found. Installing..."
-    asdf plugin add peco
-    asdf install peco latest
-    asdf global peco latest
-fi
+    # Exit 126 means no default. Reuse an installed release if possible.
+    version=$(asdf list "$tool" | awk '$1 ~ /^[0-9]/ { v=$1 } END { print v }')
+    if [[ -z "$version" ]]; then
+        if [[ $tool == ruby ]]; then
+            install_ruby_dependencies
+        fi
+        if [[ $tool == peco ]]; then
+            # asdf-peco still expects the archive names used before 0.6.0.
+            version=0.5.11
+        else
+            version=$(asdf latest "$tool")
+        fi
+        asdf install "$tool" "$version"
+    fi
+    asdf set -u "$tool" "$version"
+}
 
-if [[ ! -f "${HOME}"/.asdf/shims/uv ]]; then
-    echo "uv not found. Installing..."
-    asdf plugin add uv
-    asdf install uv latest
-    asdf global uv latest
-fi
-
-if [[ ! -f "${HOME}"/.asdf/shims/node ]]; then
-    echo "nodejs not found. Installing..."
-    asdf plugin add nodejs
-    asdf install nodejs latest
-    asdf global nodejs latest
-fi
+# Resolve defaults from the home directory, independent of the caller's project.
+(
+    cd "$HOME"
+    plugins=$(asdf plugin list)
+    for tool in ruby ghq peco uv nodejs; do
+        if ! grep -Fxq "$tool" <<< "$plugins"; then
+            asdf plugin add "$tool"
+        fi
+        ensure_asdf_tool "$tool"
+    done
+    # Regenerate shims left by the pre-0.16 shell implementation.
+    asdf reshim
+)
 
 # Create symlinks
 if [[ ! -d "${HOME}"/.emacs.d ]]; then

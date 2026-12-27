@@ -7,8 +7,16 @@ Personal Linux desktop and development configuration.
 The installer supports Arch Linux (`pacman`) and Debian-family systems
 (`apt-get`). It expects Bash, Git, `sudo`, and a working network connection.
 
-It bootstraps asdf and installs Ruby, ghq, peco, uv, and Node.js. Desktop
-programs referenced by the configuration are not installed automatically yet:
+The installer downloads the asdf v0.20.3 Linux binary to `~/.asdf/asdf` and
+verifies its SHA-256 checksum before replacing a different version. It keeps
+a numbered backup of the previous binary and regenerates the shims.
+
+For Ruby, ghq, peco, uv, and Node.js, the installer respects existing
+`~/.tool-versions` entries. If a default is missing, it reuses an installed
+release or installs the latest stable release and sets it with `asdf set -u`.
+New peco installs use 0.5.11 because the plugin expects the older archive names.
+
+Desktop programs referenced by the configuration are not installed automatically yet:
 XMonad and xmonad-contrib, Polybar, Alacritty, Nitrogen, fcitx5, xscreensaver,
 brightnessctl, and the Ricty Diminished font must already be available.
 

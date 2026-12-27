@@ -23,8 +23,10 @@ if [ -f ~/.bash_aliases ]; then
 fi
 
 [[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
-[[ -f "$HOME/.asdf/asdf" ]] && export PATH="$HOME/.asdf/:$HOME/.asdf/shims/:$PATH"
-[[ -f "$HOME/.asdf/completions/asdf.bash" ]] && . "$HOME/.asdf/completions/asdf.bash"
+if [[ -x "$HOME/.asdf/asdf" ]]; then
+    export PATH="$HOME/.asdf:${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
+    source <(asdf completion bash)
+fi
 command -v uv &>/dev/null && eval "$(uv generate-shell-completion bash)"
 
 [[ -f /etc/profile.d/google-cloud-cli.sh ]] && source /etc/profile.d/google-cloud-cli.sh
