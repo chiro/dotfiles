@@ -102,5 +102,17 @@ prefix_rule(pattern=["gh", "workflow", ["list", "view"]], decision="allow", just
 prefix_rule(pattern=["cabal", "build", "all"], decision="allow")
 
 # Herdr
-prefix_rule(pattern=["herdr", "agent"], decision="allow")
-prefix_rule(pattern=["herdr", "pane"], decision="allow")
+prefix_rule(
+    pattern=["herdr", "agent", ["list", "get", "explain", "wait"]],
+    decision="allow",
+    justification="Inspect Herdr agent state and wait for status changes",
+    match=["herdr agent list", "herdr agent wait example --until idle"],
+    not_match=["herdr agent read", "herdr agent prompt", "herdr agent start"],
+)
+prefix_rule(
+    pattern=["herdr", "pane", ["list", "current", "get", "layout", "process-info"]],
+    decision="allow",
+    justification="Inspect Herdr pane state, layout, and processes",
+    match=["herdr pane list", "herdr pane process-info --current"],
+    not_match=["herdr pane read", "herdr pane run", "herdr pane close"],
+)
