@@ -68,3 +68,23 @@ simplifications. Invoke it with, for example, `$simplify this change` or
 Generated Emacs state, including undo history and recent files, is stored under
 `$XDG_CACHE_HOME/emacs` (or `~/.cache/emacs`) rather than inside the repository.
 See [docs/improvements.md](docs/improvements.md) for remaining cleanup work.
+
+## Optional SKK input on Arch Linux
+
+Both seki and XMonad start Fcitx 5 automatically. To add SKK to an existing
+Fcitx 5 session, install the packages, restart Fcitx 5, and open its settings.
+
+```shell
+sudo pacman -S --needed fcitx5-skk fcitx5-configtool
+fcitx5 -rd
+fcitx5-configtool
+```
+
+In the **Input Method** tab, clear **Only Show Current Language** if SKK is
+missing. Search for **SKK**, add it to the current group alongside your
+keyboard and Mozc (if installed), and click **Apply**.
+
+Pacman installs the standard dictionary (`SKK-JISYO.L`) through `skk-jisyo`.
+By default, Fcitx 5 stores learned entries in
+`~/.local/share/fcitx5/skk/user.dict`, separate from the `~/.skk-jisyo`
+dictionary used by DDSKK in Emacs.
