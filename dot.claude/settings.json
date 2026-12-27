@@ -50,7 +50,6 @@
       "Bash(cargo clippy *)",
       "Bash(cargo fmt *)",
       "Bash(cargo test *)",
-      "Bash(cargo-*)",
       "Bash(rustup *)",
       "Bash(make *)",
       "Bash(uv *)",
