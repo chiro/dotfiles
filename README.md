@@ -43,6 +43,7 @@ The script creates these links:
 | `seki/Main.hs`, `seki/PortedConfig.hs`, `seki/seki-user.cabal` | `~/.config/seki/` |
 | `waybar/config.jsonc`, `waybar/seki.py`, `waybar/style.css` | `~/.config/waybar/` |
 | `.claude/` shared settings and agents | `~/.claude/` |
+| `.claude/rules/pstack-models.md` | `~/.claude/rules/pstack-models.md` |
 | `codex/rules/` | `~/.codex/rules` |
 | `codex/skills/simplify/` | `~/.codex/skills/simplify` |
 | `alacritty.toml` | `~/.config/alacritty/alacritty.toml` |
@@ -55,6 +56,10 @@ you edit the seki configuration, run `seki --recompile` or press Mod-q.
 
 If `~/.emacs.d` is already a real directory, the current installer leaves it
 untouched; move it aside before installing if you want the repository version.
+
+The installer links only the pstack model preferences in `~/.claude/rules/`.
+If an existing regular file differs, it saves a copy as
+`~/.claude/pstack-models.md.backup.XXXXXX` before creating the link.
 
 Codex rules use a directory symlink because Codex skips symlinked rule files.
 If `~/.codex/rules` is a real directory, the installer backs it up under

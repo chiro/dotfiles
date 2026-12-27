@@ -146,6 +146,17 @@ ln -sf "${DOTFILES_DIR}"/.claude/CLAUDE.md "${HOME}"/.claude/CLAUDE.md
 ln -sf "${DOTFILES_DIR}"/.claude/settings.json "${HOME}"/.claude/settings.json
 ln -sf "${DOTFILES_DIR}"/.claude/agents/code-searcher.md "${HOME}"/.claude/agents/code-searcher.md
 
+# Claude Code pstack model preferences
+mkdir -p "${HOME}"/.claude/rules
+PSTACK_SOURCE="${DOTFILES_DIR}/.claude/rules/pstack-models.md"
+PSTACK_TARGET="${HOME}/.claude/rules/pstack-models.md"
+if [[ -f "${PSTACK_TARGET}" && ! -L "${PSTACK_TARGET}" ]] && ! cmp -s "${PSTACK_SOURCE}" "${PSTACK_TARGET}"; then
+    PSTACK_BACKUP="$(mktemp "${HOME}"/.claude/pstack-models.md.backup.XXXXXX)"
+    cp "${PSTACK_TARGET}" "${PSTACK_BACKUP}"
+    echo "Existing pstack model preferences saved to ${PSTACK_BACKUP}"
+fi
+ln -sfnT "${PSTACK_SOURCE}" "${PSTACK_TARGET}"
+
 # Codex
 mkdir -p "${HOME}"/.codex
 # Codex discovers regular rule files inside a symlinked rules directory.
