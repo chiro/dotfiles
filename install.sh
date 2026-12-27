@@ -130,7 +130,8 @@ ln -sf "${DOTFILES_DIR}"/waybar/config.jsonc "${HOME}"/.config/waybar/config.jso
 ln -sf "${DOTFILES_DIR}"/waybar/seki.py "${HOME}"/.config/waybar/seki.py
 ln -sf "${DOTFILES_DIR}"/waybar/style.css "${HOME}"/.config/waybar/style.css
 
-if ! fc-list : family 2>/dev/null | grep -Fq "Symbols Nerd Font Mono"; then
+# Read all of fc-list's output so SIGPIPE cannot mask a match under pipefail.
+if ! fc-list : family 2>/dev/null | grep -F "Symbols Nerd Font Mono" >/dev/null; then
     echo "Symbols Nerd Font Mono not found. Installing..."
     install_packages curl fontconfig
     mkdir -p "${HOME}"/.local/share/fonts/NerdFontsSymbolsOnly
