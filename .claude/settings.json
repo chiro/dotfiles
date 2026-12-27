@@ -47,7 +47,6 @@
       "Bash(rustup *)",
       "Bash(make *)",
       "Bash(uv *)",
-      "Bash(node *)",
       "Bash(gh issue view *)"
     ]
   }
