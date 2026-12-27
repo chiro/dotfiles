@@ -15,10 +15,11 @@ The installation table in [README.md](README.md) maps sources to destinations.
   `HOME` and unset or redirect `XDG_STATE_HOME` to keep backups there. A
   temporary home alone does not isolate package installs. Check a fresh
   install, an existing destination and a second run.
-- For new managed links, use `link_config` in `install.sh` with an absolute
-  source and a destination relative to `$HOME`. It backs up conflicting paths.
-  Preserve unrelated files and update the README link table. Files already
-  covered by a directory link need no separate entry.
+- Add home-relative links to the explicit `dot.*` list in `install.sh`.
+  For example, `dot.bashrc` maps to `~/.bashrc`. For other layouts, call
+  `link_config` with an absolute source and a destination relative to `$HOME`.
+  It backs up conflicting paths. Preserve unrelated files and update the
+  README link table. Files covered by a directory link need no separate entry.
 - Keep credentials, personal dictionaries, editor history and generated
   machine-specific files out of Git. Review untracked files before staging.
 
