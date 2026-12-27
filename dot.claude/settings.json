@@ -50,7 +50,9 @@
       "Bash(cargo clippy *)",
       "Bash(cargo fmt *)",
       "Bash(cargo test *)",
-      "Bash(uv *)",
+      "Bash(uv run mypy *)",
+      "Bash(uv run pytest *)",
+      "Bash(uv run ruff *)",
       "Bash(gh issue view *)"
     ]
   }
