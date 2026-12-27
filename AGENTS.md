@@ -1,0 +1,72 @@
+# Working on these dotfiles
+
+This repository manages a personal Linux desktop. Many files in `$HOME` are
+symlinks into this checkout, so edits can affect running applications.
+Check `git status --short` and inspect the relevant links before editing.
+The installation table in [README.md](README.md) maps sources to destinations.
+
+## Installation and links
+
+- Run `./install.sh` for machine setup. It uses pacman on Arch Linux or
+  apt-get on Debian-based systems, bootstraps asdf and development tools
+  (Ruby, ghq, peco, uv and Node.js), installs missing font symbols and creates
+  links. It can invoke sudo, download files and replace existing paths.
+- For routine validation, test the affected installer block with a temporary
+  `HOME`. A temporary home alone does not isolate package installs. Check a
+  fresh install, an existing destination and a second run.
+- When adding a managed file, update `install.sh` and the README link table
+  unless an existing directory link already covers it. Preserve unrelated
+  files and back up conflicting local data before replacing it.
+- Keep credentials, personal dictionaries, editor history and generated
+  machine-specific files out of Git. Review untracked files before staging.
+
+## Where to make changes
+
+- Wayland uses river, seki and Waybar. `river/init` sets the session environment
+  and launches seki. `seki/Main.hs` selects `dailyConfig` in
+  `seki/PortedConfig.hs`. Waybar reads seki state through `waybar/seki.py`.
+- The X11 setup uses `.xprofile`, `.xmonad/xmonad.hs`, `polybar.config.ini`
+  and `polybar.launch.sh`. See [.xmonad/CLAUDE.md](.xmonad/CLAUDE.md) for
+  XMonad details. Keep changes specific to the requested desktop session.
+- Emacs 29+ uses built-in `use-package` with MELPA. `.emacs.d/init.el` loads
+  `.emacs.d/inits/` in filename order via `init-loader`. Follow the numeric
+  prefixes for new modules (00–09 core, 10–19 navigation and completion,
+  20–39 languages and modes, 40 LSP, 90+ UI and utilities).
+- Shell settings live in `.bashrc` and `.bash_aliases`. Other entry points are
+  `alacritty.toml`, `.tmux.conf`, `.gitconfig` and `.gitignore`.
+
+## Agent configuration
+
+- Keep shared repository instructions here. The root `CLAUDE.md` imports
+  this file. The separate `.claude/CLAUDE.md` is installed as user-wide
+  guidance. Keep project-specific instructions out of it.
+- `.claude/settings.json`, selected agents and `.claude/rules/pstack-models.md`
+  also apply across projects. Check for changes written by Claude Code.
+  The ignore rules cover `.claude/`, so inspect each new file individually.
+- `codex/rules/` is linked as a directory. Keep command approvals narrow.
+  A prefix also matches later arguments. Include `justification`, `match` and
+  `not_match` examples for new rules. Check at least one nearby command that
+  should remain outside the approval.
+
+## Validation and commits
+
+Run checks relevant to the change from the repository root.
+
+- Installer and shell scripts — `bash -n install.sh`, `shellcheck install.sh`
+  and `sh -n river/init`. Use the script's own shell for syntax checks.
+- Waybar helper — `python3 -B -m unittest discover -s waybar -p 'test_*.py'`.
+- Claude Code — `python3 -m json.tool .claude/settings.json >/dev/null`.
+  Waybar uses JSONC, which permits comments.
+- Codex rules — use `codex execpolicy check` to inspect the decision without
+  running the command. For example, only the first call should match an
+  allow rule for the local QEMU connection.
+
+  ```sh
+  codex execpolicy check -r codex/rules/default.rules -- virsh --readonly -c qemu:///system list --all
+  codex execpolicy check -r codex/rules/default.rules -- virsh -c qemu:///system list --all
+  ```
+
+- Preserve unrelated changes. When committing, stage only the intended
+  paths or hunks, inspect `git diff --cached` and run `git diff --cached --check`.
+  Keep one logical change per commit. For permission reviews, separate
+  changes by command.
