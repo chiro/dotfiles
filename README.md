@@ -77,7 +77,7 @@ The script creates these links:
 | `dot.claude/` shared settings and agents | `~/.claude/` |
 | `dot.claude/rules/pstack-models.md` | `~/.claude/rules/pstack-models.md` |
 | `dot.codex/rules/` | `~/.codex/rules` |
-| `dot.codex/skills/simplify/` | `~/.codex/skills/simplify` |
+| `dot.agents/skills/simplify/` | `~/.agents/skills/simplify` |
 | `alacritty.toml` | `~/.config/alacritty/alacritty.toml` |
 | `herdr.config.toml` | `~/.config/herdr/config.toml` |
 
@@ -90,9 +90,15 @@ The installer links only the pstack model preferences in `~/.claude/rules/`.
 Codex rules use a directory symlink because Codex skips symlinked rule files.
 Restart Codex after installation to load the rules.
 
-The installer also downloads `sanitize-artifacts` to
-`~/.codex/skills/sanitize-artifacts` and links that directory into
-`~/.claude/skills/`.
+[Codex user skills](https://developers.openai.com/codex/skills/) live in
+`~/.agents/skills/`. The installer links `simplify` there and downloads
+`sanitize-artifacts` from a pinned commit. It verifies both files before installation.
+Claude Code shares the same copy through `~/.claude/skills/sanitize-artifacts`.
+
+On upgrade, the installer backs up old `simplify` links pointing into this
+checkout and matching copies of `sanitize-artifacts` under `~/.codex/skills/`.
+It leaves customized legacy copies in place. If a skill appears twice, check
+that directory for a local version.
 
 The `simplify` skill reviews code for unnecessary complexity and applies focused
 simplifications. Invoke it with, for example, `$simplify this change` or

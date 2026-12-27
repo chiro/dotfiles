@@ -131,8 +131,21 @@ ensure_asdf_tool() {
 )
 
 # Create symlinks
-# The second argument is relative to HOME, both here and in the backup tree.
 backup_dir=
+backup_config() {
+    local target="$HOME/$1"
+    if [[ -z "$backup_dir" ]]; then
+        local root="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/backups"
+        mkdir -p -- "$root"
+        backup_dir=$(mktemp -d "$root/install.XXXXXX")
+    fi
+    local backup="$backup_dir/$1"
+    mkdir -p -- "${backup%/*}"
+    mv -T -- "$target" "$backup"
+    echo "Saved $target to $backup"
+}
+
+# The second argument is relative to HOME, both here and in the backup tree.
 link_config() {
     local source=$1 target="$HOME/$2" backup=
     if [[ ! -e "$source" ]]; then
@@ -146,15 +159,8 @@ link_config() {
 
     mkdir -p -- "${target%/*}"
     if [[ -e "$target" || -L "$target" ]]; then
-        if [[ -z "$backup_dir" ]]; then
-            local root="${XDG_STATE_HOME:-$HOME/.local/state}/dotfiles/backups"
-            mkdir -p -- "$root"
-            backup_dir=$(mktemp -d "$root/install.XXXXXX")
-        fi
+        backup_config "$2"
         backup="$backup_dir/$2"
-        mkdir -p -- "${backup%/*}"
-        mv -T -- "$target" "$backup"
-        echo "Saved $target to $backup"
     fi
 
     # Never follow an existing directory or overwrite a newly created target.
@@ -173,7 +179,7 @@ for path in \
     dot.xprofile dot.xmonad/xmonad.hs \
     dot.claude/CLAUDE.md dot.claude/settings.json \
     dot.claude/agents/code-searcher.md dot.claude/rules/pstack-models.md \
-    dot.codex/rules dot.codex/skills/simplify
+    dot.codex/rules dot.agents/skills/simplify
 do
     link_config "$DOTFILES_DIR/$path" "${path#dot}"
 done
@@ -219,17 +225,55 @@ if ! fc-list : family 2>/dev/null | grep -F "Symbols Nerd Font Mono" >/dev/null;
     fc-cache -f "${HOME}"/.local/share/fonts/NerdFontsSymbolsOnly
 fi
 
-# sanitize-artifacts has no license upstream, so download it instead of vendoring it.
-# Pinned to a commit so upstream changes are reviewed before agents load them.
+# sanitize-artifacts has no license upstream. Verify both pinned files before
+# publishing the skill where Codex and Claude Code can discover it.
 SANITIZE_ARTIFACTS_URL=https://raw.githubusercontent.com/kotek-7/dotfiles/14d1dbf15498e3988bd089e0d06381ae6f6019a1/dot_agents/skills/sanitize-artifacts
-if ! command -v curl >/dev/null; then
-    install_packages curl
+sanitize_artifacts_current() (
+    cd "$1" 2>/dev/null || exit 1
+    sha256sum --status -c - <<'EOF'
+7b556fd4b7426863ce4e509bfa0035f5c4ba161ff93071923535f3cded039501  SKILL.md
+5da01314f15a91a7bee861890b524bd4f69127448de60433df861430fb231abd  agents/openai.yaml
+EOF
+)
+
+skill_dir="$HOME/.agents/skills/sanitize-artifacts"
+if ! sanitize_artifacts_current "$skill_dir"; then
+    tmp_skill=$(mktemp -d "$HOME/.agents/.sanitize-artifacts.XXXXXX")
+    trap 'rm -rf -- "$tmp_skill"' EXIT
+    mkdir "$tmp_skill/agents"
+    for file in SKILL.md agents/openai.yaml; do
+        curl -fsSL -o "$tmp_skill/$file" "$SANITIZE_ARTIFACTS_URL/$file"
+    done
+    if ! sanitize_artifacts_current "$tmp_skill"; then
+        echo "sanitize-artifacts checksum verification failed" >&2
+        exit 1
+    fi
+    skill_backup=
+    if [[ -e "$skill_dir" || -L "$skill_dir" ]]; then
+        backup_config .agents/skills/sanitize-artifacts
+        skill_backup="$backup_dir/.agents/skills/sanitize-artifacts"
+    fi
+    if ! mv -T -- "$tmp_skill" "$skill_dir"; then
+        if [[ -n "$skill_backup" ]]; then
+            mv -nT -- "$skill_backup" "$skill_dir"
+        fi
+        exit 1
+    fi
+    trap - EXIT
 fi
-mkdir -p "${HOME}"/.codex/skills/sanitize-artifacts/agents
-for file in SKILL.md agents/openai.yaml; do
-    curl -fsSL -o "${HOME}"/.codex/skills/sanitize-artifacts/"${file}" "${SANITIZE_ARTIFACTS_URL}"/"${file}"
-done
-link_config "$HOME/.codex/skills/sanitize-artifacts" .claude/skills/sanitize-artifacts
+
+# Codex scans both locations. Retire only links and copies from older installers.
+legacy_skills="$HOME/.codex/skills"
+case "$(readlink "$legacy_skills/simplify" || true)" in
+    "$DOTFILES_DIR/codex/skills/simplify"|"$DOTFILES_DIR/dot.codex/skills/simplify")
+        backup_config .codex/skills/simplify ;;
+esac
+legacy_skill="$legacy_skills/sanitize-artifacts"
+if [[ -d "$legacy_skill" && ! -L "$legacy_skill" && ! "$legacy_skill" -ef "$skill_dir" ]] &&
+    diff -qr --no-dereference "$skill_dir" "$legacy_skill" >/dev/null; then
+    backup_config .codex/skills/sanitize-artifacts
+fi
+link_config "$skill_dir" .claude/skills/sanitize-artifacts
 
 # Alacritty
 link_config "$DOTFILES_DIR/alacritty.toml" .config/alacritty/alacritty.toml

@@ -46,6 +46,9 @@ The installation table in [README.md](README.md) maps sources to destinations.
 - `dot.claude/settings.json`, selected agents and `dot.claude/rules/pstack-models.md`
   also apply across projects. Check for changes written by Claude Code.
   Keep local Claude Code overrides in the ignored `.claude/` directory.
+- User skills live in `~/.agents/skills/`. Link individual skills from
+  `dot.agents/skills/` to preserve other installed skills. Keep the upstream
+  `sanitize-artifacts` commit and checksums in `install.sh` in sync.
 - `dot.codex/rules/` is linked as a directory. Keep command approvals narrow.
   A prefix also matches later arguments. Include `justification`, `match` and
   `not_match` examples for new rules. Check at least one nearby command that
