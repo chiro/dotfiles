@@ -40,11 +40,12 @@ function peco-git-add() {
 }
 alias gadd=peco-git-add
 
-function peco-git-checkout () {
-    local selected_branch=$(git branch --list --no-color | colrm 1 2 | peco)
-    if [ -n "$selected_branch" ]; then
-        selected=$(tr '\n' ' ' <<< "$selected_branch")
-        git checkout $selected
+function peco-git-checkout() {
+    local branch
+    # Unlike git branch, this omits the "(HEAD detached at ...)" entry.
+    branch=$(git for-each-ref --format='%(refname:lstrip=2)' refs/heads | peco)
+    if [[ -n "$branch" ]]; then
+        git switch "$branch"
     fi
 }
 alias gco=peco-git-checkout
