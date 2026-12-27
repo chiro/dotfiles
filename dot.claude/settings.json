@@ -46,7 +46,10 @@
   "agentPushNotifEnabled": true,
   "permissions": {
     "allow": [
-      "Bash(cargo *)",
+      "Bash(cargo check *)",
+      "Bash(cargo clippy *)",
+      "Bash(cargo fmt *)",
+      "Bash(cargo test *)",
       "Bash(cargo-*)",
       "Bash(rustup *)",
       "Bash(make *)",
