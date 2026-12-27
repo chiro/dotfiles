@@ -167,3 +167,13 @@ prefix_rule(
         "virsh --readonly -c qemu:///session domblklist example --details",
     ],
 )
+prefix_rule(
+    pattern=["virsh", "--readonly", "-c", "qemu:///system", "domiflist"],
+    decision="allow",
+    justification="List network interfaces attached to a local QEMU virtual machine",
+    match=["virsh --readonly -c qemu:///system domiflist example"],
+    not_match=[
+        "virsh -c qemu:///system domiflist example",
+        "virsh --readonly -c qemu:///session domiflist example",
+    ],
+)
