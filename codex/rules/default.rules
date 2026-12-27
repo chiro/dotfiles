@@ -127,3 +127,13 @@ prefix_rule(
         "virsh --readonly -c qemu:///session capabilities",
     ],
 )
+prefix_rule(
+    pattern=["virsh", "--readonly", "-c", "qemu:///system", "list"],
+    decision="allow",
+    justification="List local QEMU virtual machines",
+    match=["virsh --readonly -c qemu:///system list --all"],
+    not_match=[
+        "virsh -c qemu:///system list --all",
+        "virsh --readonly -c qemu:///session list --all",
+    ],
+)
