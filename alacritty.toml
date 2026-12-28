@@ -5,7 +5,7 @@ import = [
 
 [font]
 normal = { family = "RictyDiminished", style = "Regular" }
-size = 8
+size = 13.33
 
 [selection]
 save_to_clipboard = true

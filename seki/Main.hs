@@ -25,7 +25,7 @@ myConfig keymap = do
     additionalKeys
       def
         { modMask = Mod4
-        , terminal = "alacritty -o font.size=13.33"
+        , terminal = "alacritty"
         , workspaces = ["term", "emacs", "Web", "4", "5", "6", "7", "8", "9"]
         , borders = BorderConfig{borderWidth = 1, focusedBorderColor = opaque 0xff 0 0, unfocusedBorderColor = opaque 0 0 0xdd}
         , layoutHook = tiled ||| Mirror tiled ||| Full
@@ -42,7 +42,7 @@ myConfig keymap = do
             spawnOnce "swaybg -i /usr/share/backgrounds/archlinux/wave.png -m fill"
             spawnOnce "fcitx5"
             spawnOnce "swayidle -w timeout 600 'swaylock -f'"
-        , scratchpads = [Scratchpad "term" "alacritty -o font.size=13.33 --class seki-scratchpad" (appId =? "seki-scratchpad") (OutputRect padRect)]
+        , scratchpads = [Scratchpad "term" "alacritty --class seki-scratchpad" (appId =? "seki-scratchpad") (OutputRect padRect)]
         , inputRules =
             [ InputRule anyKeyboard (Just Keyboard) [Keymap keymap, RepeatInfo 25 660]
             , InputRule touchpad (Just Pointer) [Tap True, ClickMethod ClickFinger, NaturalScroll True]
