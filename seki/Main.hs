@@ -55,9 +55,9 @@ myConfig keymap = do
       , (KeyBinding (Mod4 .|. Shift) (Keysym 0x6b), windows swapUp)
       , (KeyBinding Mod4 (Keysym 0xff09), windows focusDown)
       , (KeyBinding (Mod4 .|. Shift) (Keysym 0xff09), windows focusUp)
-      , (KeyBinding (Mods 0) (Keysym 0x1008FF11), spawn "amixer -D pulse sset Master 2%-")
-      , (KeyBinding (Mods 0) (Keysym 0x1008FF12), spawn "amixer -D pulse set Master toggle")
-      , (KeyBinding (Mods 0) (Keysym 0x1008FF13), spawn "amixer -D pulse sset Master 2%+")
+      , (KeyBinding (Mods 0) (Keysym 0x1008FF11), spawn "pactl set-sink-volume @DEFAULT_SINK@ -2%")
+      , (KeyBinding (Mods 0) (Keysym 0x1008FF12), spawn "pactl set-sink-mute @DEFAULT_SINK@ toggle")
+      , (KeyBinding (Mods 0) (Keysym 0x1008FF13), spawn "pactl set-sink-volume @DEFAULT_SINK@ +2%")
       , (KeyBinding (Mods 0) (Keysym 0x1008FF02), spawn "brightnessctl set 5%+")
       , (KeyBinding (Mods 0) (Keysym 0x1008FF03), spawn "brightnessctl set 5%-")
       ]
