@@ -200,7 +200,7 @@ if [[ ! -e "${SEKI_DELIVERY}" ]]; then
 fi
 link_config "$DOTFILES_DIR/river/init" .config/river/init
 # seki generates cabal.project itself because it names Nix store paths.
-for file in Main.hs PortedConfig.hs seki-user.cabal; do
+for file in Main.hs seki-user.cabal; do
     link_config "$DOTFILES_DIR/seki/$file" ".config/seki/$file"
 done
 if [[ ! -f "${HOME}"/.config/seki/keymap.xkb ]]; then

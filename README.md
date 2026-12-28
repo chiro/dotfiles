@@ -69,7 +69,7 @@ The script creates these links:
 | `dot.gemrc` | `~/.gemrc` |
 | `dot.tmux.conf` | `~/.config/tmux/tmux.conf` |
 | `river/init` | `~/.config/river/init` |
-| `seki/Main.hs`, `seki/PortedConfig.hs`, `seki/seki-user.cabal` | `~/.config/seki/` |
+| `seki/Main.hs`, `seki/seki-user.cabal` | `~/.config/seki/` |
 | `waybar/config.jsonc`, `waybar/seki.py`, `waybar/style.css` | `~/.config/waybar/` |
 | `dot.claude/` shared settings and agents | `~/.claude/` |
 | `dot.claude/rules/pstack-models.md` | `~/.claude/rules/pstack-models.md` |
