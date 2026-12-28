@@ -28,9 +28,8 @@ The installation table in [README.md](README.md) maps sources to destinations.
 - Wayland uses river, seki and Waybar. `river/init` sets the session environment
   and launches seki. `seki/Main.hs` selects `dailyConfig` in
   `seki/PortedConfig.hs`. Waybar reads seki state through `waybar/seki.py`.
-- The X11 setup uses `dot.xprofile`, `dot.xmonad/xmonad.hs`, `polybar.config.ini`
-  and `polybar.launch.sh`. See [dot.xmonad/CLAUDE.md](dot.xmonad/CLAUDE.md) for
-  XMonad details. Keep changes specific to the requested desktop session.
+- The X11 setup uses `dot.xprofile`, `polybar.config.ini` and `polybar.launch.sh`.
+  Keep changes specific to the requested desktop session.
 - Emacs 29+ uses built-in `use-package` with MELPA. `dot.emacs.d/init.el` loads
   `dot.emacs.d/inits/` in filename order via `init-loader`. Follow the numeric
   prefixes for new modules (00–09 core, 10–19 navigation and completion,

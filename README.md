@@ -17,8 +17,8 @@ release or installs the latest stable release and sets it with `asdf set -u`.
 New peco installs use 0.5.11 because the plugin expects the older archive names.
 
 Desktop programs referenced by the configuration are not installed automatically yet:
-XMonad and xmonad-contrib, Polybar, Alacritty, Nitrogen, fcitx5, xscreensaver,
-brightnessctl, and the Ricty Diminished font must already be available.
+Polybar, Alacritty, fcitx5, brightnessctl, and the Ricty Diminished font must
+already be available.
 
 The Emacs configuration requires Emacs 29 or later for built-in `use-package`
 and `setopt`.
@@ -69,7 +69,6 @@ The script creates these links:
 | `dot.gemrc` | `~/.gemrc` |
 | `dot.tmux.conf` | `~/.config/tmux/tmux.conf` |
 | `dot.xprofile` | `~/.xprofile` |
-| `dot.xmonad/xmonad.hs` | `~/.xmonad/xmonad.hs` |
 | `polybar.config.ini`, `polybar.launch.sh` | `~/.config/polybar/` |
 | `river/init` | `~/.config/river/init` |
 | `seki/Main.hs`, `seki/PortedConfig.hs`, `seki/seki-user.cabal` | `~/.config/seki/` |
@@ -110,7 +109,7 @@ See [docs/improvements.md](docs/improvements.md) for remaining cleanup work.
 
 ## Optional SKK input on Arch Linux
 
-Both seki and XMonad start Fcitx 5 automatically. To add SKK to an existing
+seki starts Fcitx 5 automatically. To add SKK to an existing
 Fcitx 5 session, install the packages, restart Fcitx 5, and open its settings.
 
 ```shell

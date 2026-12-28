@@ -11,7 +11,6 @@
 .claude/
 .codex/
 !/CLAUDE.md
-!/dot.xmonad/CLAUDE.md
 !/dot.claude/CLAUDE.md
 /dot.claude/settings.local.json
 
