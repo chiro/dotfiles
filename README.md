@@ -68,7 +68,6 @@ The script creates these links:
 | `dot.gitconfig`, `dot.gitignore` | `~/.gitconfig`, `~/.gitignore` |
 | `dot.gemrc` | `~/.gemrc` |
 | `dot.tmux.conf` | `~/.config/tmux/tmux.conf` |
-| `dot.xprofile` | `~/.xprofile` |
 | `river/init` | `~/.config/river/init` |
 | `seki/Main.hs`, `seki/PortedConfig.hs`, `seki/seki-user.cabal` | `~/.config/seki/` |
 | `waybar/config.jsonc`, `waybar/seki.py`, `waybar/style.css` | `~/.config/waybar/` |

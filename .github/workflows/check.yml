@@ -27,10 +27,8 @@ jobs:
           bash -n dot.bashrc
           bash -n dot.bash_aliases
           sh -n river/init
-          sh -n dot.xprofile
           shellcheck install.sh river/init
           shellcheck -s bash dot.bash_aliases
-          shellcheck -s sh dot.xprofile
           # These files are sourced from the installed system.
           shellcheck -s bash -e SC1090,SC1091 dot.bashrc
 

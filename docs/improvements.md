@@ -78,9 +78,9 @@ Ordered by severity. Check items off as they are fixed.
   preferences and Codex rules.
 
 - [ ] **Desktop dependencies.** `install.sh` does not install the programs the
-  configs depend on (xmonad, polybar, alacritty, nitrogen, fcitx5,
-  xscreensaver, brightnessctl, and the RictyDiminished font used by both alacritty and
-  polybar — only the Nerd Font symbols are handled).
+  configs depend on (river, Waybar, swaybg, swayidle, swaylock, wmenu, `xkbcli`,
+  alacritty, fcitx5, brightnessctl, and the Ricty Diminished font used by
+  alacritty, Emacs, and Waybar — only the Nerd Font symbols are handled).
 
 - [x] **Hardware-specific values committed.** `wlp3s0` / `enp2s0` in
   `polybar.config.ini` (use `interface-type = wireless` / `wired` instead),

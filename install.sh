@@ -176,7 +176,6 @@ link_config() {
 # Codex discovers regular rule files inside a symlinked rules directory.
 for path in \
     dot.emacs.d dot.bash_aliases dot.bashrc dot.gitconfig dot.gitignore dot.gemrc \
-    dot.xprofile \
     dot.claude/CLAUDE.md dot.claude/settings.json \
     dot.claude/agents/code-searcher.md dot.claude/rules/pstack-models.md \
     dot.codex/rules dot.agents/skills/simplify
