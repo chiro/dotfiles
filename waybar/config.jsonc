@@ -1,4 +1,4 @@
-// Mirrors polybar.config.ini. Icon spans copy polybar's second font and primary color.
+// Icon spans use Symbols Nerd Font Mono (12pt) and the primary accent color.
 {
   "height": 32,
   "margin-top": 3,

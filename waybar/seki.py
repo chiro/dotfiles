@@ -14,7 +14,7 @@ BACKGROUND_ALT = "#373B41"
 PRIMARY = "#F0C674"
 DISABLED = "#707880"
 TITLE_LENGTH = 60
-# Pango paints backgrounds over the line height, so this fills the bar like polybar.
+# Pango paints backgrounds over the line height, so this fills the bar height.
 WORKSPACE_LINE_HEIGHT = "2.1"
 
 

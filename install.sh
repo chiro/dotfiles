@@ -184,10 +184,8 @@ do
     link_config "$DOTFILES_DIR/$path" "${path#dot}"
 done
 
-# tmux and Polybar use different names under ~/.config.
+# tmux uses a different name under ~/.config.
 link_config "$DOTFILES_DIR/dot.tmux.conf" .config/tmux/tmux.conf
-link_config "$DOTFILES_DIR/polybar.config.ini" .config/polybar/config.ini
-link_config "$DOTFILES_DIR/polybar.launch.sh" .config/polybar/launch.sh
 
 # river/seki
 # The Nix result link is also the GC root that keeps the delivery's closure alive.

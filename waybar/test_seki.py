@@ -13,7 +13,7 @@ def workspace(tag, focused=False, visible=False, occupied=False, layout="Tall"):
 
 
 class WorkspacesTest(unittest.TestCase):
-    def test_each_state_has_the_polybar_style(self):
+    def test_each_state_has_expected_markup(self):
         text = bar.workspaces({"workspaces": [
             workspace("term", focused=True, visible=True, occupied=True),
             workspace("emacs", visible=True),
@@ -35,7 +35,7 @@ class WorkspacesTest(unittest.TestCase):
 
 
 class TitleTest(unittest.TestCase):
-    def test_long_titles_are_cut_like_polybar(self):
+    def test_long_titles_are_truncated(self):
         self.assertEqual(bar.title({"focused_title": "x" * 61})["text"], "x" * 60 + "...")
         self.assertEqual(bar.title({"focused_title": "x" * 60})["text"], "x" * 60)
 
