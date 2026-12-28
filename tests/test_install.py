@@ -97,11 +97,21 @@ class InstallTest(unittest.TestCase):
             ".codex/rules": "dot.codex/rules",
             ".agents/skills/simplify": "dot.agents/skills/simplify",
             ".config/tmux/tmux.conf": "dot.tmux.conf",
+            ".config/river/init": "river/init",
             ".config/seki/Main.hs": "seki/Main.hs",
+            ".config/seki/seki-user.cabal": "seki/seki-user.cabal",
+            ".config/waybar/config.jsonc": "waybar/config.jsonc",
+            ".config/waybar/seki.py": "waybar/seki.py",
+            ".config/waybar/style.css": "waybar/style.css",
+            ".config/alacritty/alacritty.toml": "alacritty.toml",
             ".config/herdr/config.toml": "herdr.config.toml",
         }.items():
             with self.subTest(target=target):
                 self.assertEqual((self.home / target).readlink(), REPO / source)
+
+        self.assertEqual(
+            (self.home / ".config/seki/keymap.xkb").read_text(), "keymap\n"
+        )
 
         shared_skill = self.home / ".claude/skills/sanitize-artifacts"
         self.assertEqual(shared_skill.readlink(), self.skill)

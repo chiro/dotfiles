@@ -204,8 +204,12 @@ for file in Main.hs seki-user.cabal; do
     link_config "$DOTFILES_DIR/seki/$file" ".config/seki/$file"
 done
 if [[ ! -f "${HOME}"/.config/seki/keymap.xkb ]]; then
-    xkbcli compile-keymap --rules evdev --model pc105 --layout us --options ctrl:nocaps \
-        > "${HOME}"/.config/seki/keymap.xkb
+    if command -v xkbcli >/dev/null 2>&1; then
+        xkbcli compile-keymap --rules evdev --model pc105 --layout us --options ctrl:nocaps \
+            > "${HOME}"/.config/seki/keymap.xkb
+    else
+        echo "xkbcli not found. Skipping keymap generation." >&2
+    fi
 fi
 link_config "$DOTFILES_DIR/waybar/config.jsonc" .config/waybar/config.jsonc
 link_config "$DOTFILES_DIR/waybar/seki.py" .config/waybar/seki.py
