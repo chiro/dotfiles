@@ -130,6 +130,32 @@ ensure_asdf_tool() {
     asdf reshim
 )
 
+# Debian's own gh package lags behind, so use GitHub's apt repository. The
+# checksum is published in cli/cli's docs/install_linux.md.
+install_gh() (
+    if [[ "${PACKAGE_MANAGER}" == pacman ]]; then
+        install_packages github-cli
+        exit
+    fi
+
+    keyring=/etc/apt/keyrings/githubcli-archive-keyring.gpg
+    checksum=6084d5d7bd8e288441e0e94fc6275570895da18e6751f70f057485dc2d1a811b
+    tmp=$(mktemp)
+    trap 'rm -f -- "$tmp"' EXIT
+    curl -fsSL -o "$tmp" https://cli.github.com/packages/githubcli-archive-keyring.gpg
+    echo "$checksum  $tmp" | sha256sum -c -
+    # apt reads the keyring as an unprivileged user.
+    sudo install -D -m 644 "$tmp" "$keyring"
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=$keyring] https://cli.github.com/packages stable main" |
+        sudo tee /etc/apt/sources.list.d/github-cli.list >/dev/null
+    sudo apt-get update
+    install_packages gh
+)
+
+if ! command -v gh >/dev/null; then
+    install_gh
+fi
+
 # Create symlinks
 backup_dir=
 backup_config() {

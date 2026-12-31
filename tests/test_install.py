@@ -23,7 +23,11 @@ STUBS = {
     "xkbcli": "echo keymap",
     "fc-list": "echo 'Symbols Nerd Font Mono'",
     "fc-cache": "exit 1",
+    "gh": "exit 1",
 }
+# Records privileged commands and their input without running them.
+SUDO_LOG_STUB = """echo "$*" >> "$SUDO_LOG"
+if [ "$1" = tee ]; then cat >> "$SUDO_LOG"; fi"""
 ASDF_STUB = f"""case "$1 $2" in
     "version ") echo {ASDF_VERSION} ;;
     "plugin list") printf '%s\\n' ruby ghq peco uv nodejs ;;
@@ -45,7 +49,10 @@ class InstallTest(unittest.TestCase):
         root = Path(temporary.name)
         self.home = root / "home"
         self.stubs = root / "bin"
+        self.system = root / "system"
+        self.path = f"{self.stubs}:/usr/bin:/bin"
         self.curl_log = root / "curl.log"
+        self.sudo_log = root / "sudo.log"
         self.backups = self.home / ".local/state/dotfiles/backups"
         self.skill = self.home / ".agents/skills/sanitize-artifacts"
         for name, body in STUBS.items():
@@ -59,8 +66,9 @@ class InstallTest(unittest.TestCase):
             ["bash", REPO / "install.sh"],
             env={
                 "HOME": str(self.home),
-                "PATH": f"{self.stubs}:/usr/bin:/bin",
+                "PATH": self.path,
                 "CURL_LOG": str(self.curl_log),
+                "SUDO_LOG": str(self.sudo_log),
             },
             stdin=subprocess.DEVNULL,
             capture_output=True,
@@ -71,6 +79,21 @@ class InstallTest(unittest.TestCase):
     def assert_installed(self):
         result = self.install()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def remove_gh(self):
+        """Hide gh, including the host's copy, and record sudo calls."""
+        (self.stubs / "gh").unlink()
+        self.system.mkdir()
+        for command in Path("/usr/bin").iterdir():
+            if command.name not in ("gh", "pacman"):
+                (self.system / command.name).symlink_to(command)
+        self.path = f"{self.stubs}:{self.system}"
+        write_stub(self.stubs / "sudo", SUDO_LOG_STUB)
+
+    def use_apt(self):
+        (self.stubs / "pacman").unlink()
+        write_stub(self.stubs / "apt-get", "exit 1")
+        write_stub(self.stubs / "dpkg", "echo arm64")
 
     def links(self):
         """Links in HOME, without descending into linked directories."""
@@ -159,6 +182,46 @@ class InstallTest(unittest.TestCase):
         )
         self.assertEqual(backups, sorted(self.backups.rglob("*")))
         self.assertEqual(downloads, self.curl_log.read_text())
+
+    def test_missing_gh_is_installed_with_pacman(self):
+        self.remove_gh()
+
+        self.assert_installed()
+
+        self.assertEqual(
+            self.sudo_log.read_text(), "pacman -S --needed --noconfirm github-cli\n"
+        )
+
+    def test_missing_gh_is_installed_from_the_github_apt_repository(self):
+        self.remove_gh()
+        self.use_apt()
+
+        self.assert_installed()
+
+        keyring = "/etc/apt/keyrings/githubcli-archive-keyring.gpg"
+        commands = self.sudo_log.read_text().splitlines()
+        self.assertRegex(commands[0], rf"^install -D -m 644 \S.* {keyring}$")
+        self.assertEqual(
+            commands[1:],
+            [
+                "tee /etc/apt/sources.list.d/github-cli.list",
+                f"deb [arch=arm64 signed-by={keyring}]"
+                " https://cli.github.com/packages stable main",
+                "apt-get update",
+                "apt-get install -y gh",
+            ],
+        )
+
+    def test_unverified_gh_keyring_is_not_installed(self):
+        self.remove_gh()
+        self.use_apt()
+        (self.stubs / "sha256sum").unlink()
+
+        result = self.install()
+
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("githubcli-archive-keyring.gpg", self.curl_log.read_text())
+        self.assertFalse(self.sudo_log.exists())
 
     def test_unverified_download_keeps_existing_skill(self):
         (self.stubs / "sha256sum").unlink()

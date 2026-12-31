@@ -9,8 +9,8 @@ The installation table in [README.md](README.md) maps sources to destinations.
 
 - Run `./install.sh` for machine setup. It uses pacman on Arch Linux or
   apt-get on Debian-based systems, bootstraps asdf and development tools
-  (Ruby, ghq, peco, uv and Node.js), installs missing font symbols and creates
-  links. It can invoke sudo, download files and replace existing paths.
+  (Ruby, ghq, peco, uv and Node.js), installs the GitHub CLI and missing font
+  symbols, and creates links. It can invoke sudo, download files and replace existing paths.
 - For routine validation, test the affected installer block with a temporary
   `HOME` and unset or redirect `XDG_STATE_HOME` to keep backups there. A
   temporary home alone does not isolate package installs. Check a fresh

@@ -16,6 +16,11 @@ For Ruby, ghq, peco, uv, and Node.js, the installer respects existing
 release or installs the latest stable release and sets it with `asdf set -u`.
 New peco installs use 0.5.11 because the plugin expects the older archive names.
 
+If the GitHub CLI (`gh`) is missing, the installer uses the `github-cli` package
+on Arch Linux. On Debian-family systems it adds GitHub's apt repository after
+verifying the signing key's SHA-256 checksum. The system package manager
+handles later updates. Run `gh auth login` once to sign in.
+
 Desktop programs referenced by the configuration are not installed automatically yet:
 Alacritty, fcitx5, brightnessctl, and the Ricty Diminished font must already be
 available.
