@@ -62,6 +62,15 @@
       "Read(~/.gnupg/**)",
       "Read(~/.ssh/id_*)",
       "Read(~/.claude/.credentials.json)"
+    ],
+    "ask": [
+      "Bash(sudo *)",
+      "Bash(git push --force *)",
+      "Bash(git push * --force)",
+      "Bash(git push * --force *)",
+      "Bash(git push -f *)",
+      "Bash(git push * -f)",
+      "Bash(git push * -f *)"
     ]
   }
 }
