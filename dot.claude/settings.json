@@ -54,6 +54,14 @@
       "Bash(uv run pytest *)",
       "Bash(uv run ruff *)",
       "Bash(gh issue view *)"
+    ],
+    "deny": [
+      "Read(~/.aws/**)",
+      "Read(~/.config/gcloud/**)",
+      "Read(~/.config/gh/hosts.yml)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.ssh/id_*)",
+      "Read(~/.claude/.credentials.json)"
     ]
   }
 }
